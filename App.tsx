@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import * as Progress from "react-native-progress";
-import { ThemeProvider } from "tailwindcss-react-native";
 import {
   View,
   Text,
@@ -688,26 +687,24 @@ const Stack = createNativeStackNavigator();
 
 function App() {
   return (
-    <ThemeProvider>
-      <Provider store={store}>
-        <NavigationContainer>
-          <Stack.Navigator>
-            <Stack.Screen name="Home" component={HomeScreen} />
-            <Stack.Screen name="Restaurant" component={RestaurantScreen} />
-            <Stack.Screen
-              name="Basket"
-              component={BasketScreen}
-              options={{ presentation: "modal", headerShown: false }}
-            />
-            <Stack.Screen
-              name="prepare"
-              component={PrepareScreen}
-              options={{ headerShown: false, presentation: "fullScreenModal" }}
-            />
-          </Stack.Navigator>
-        </NavigationContainer>
-      </Provider>
-    </ThemeProvider>
+    <Provider store={store}>
+      <NavigationContainer>
+        <Stack.Navigator>
+          <Stack.Screen name="Home" component={HomeScreen} />
+          <Stack.Screen name="Restaurant" component={RestaurantScreen} />
+          <Stack.Screen
+            name="Basket"
+            component={BasketScreen}
+            options={{ presentation: "modal", headerShown: false }}
+          />
+          <Stack.Screen
+            name="prepare"
+            component={PrepareScreen}
+            options={{ headerShown: false, presentation: "fullScreenModal" }}
+          />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </Provider>
   );
 }
 
